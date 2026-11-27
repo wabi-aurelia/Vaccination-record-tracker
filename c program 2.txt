@@ -1,0 +1,96 @@
+#include <stdio.h>
+#define MAX 50
+#define DOSES 5
+int main()
+{
+    char name[MAX][50];
+    char birthDate[MAX][15];
+    int dose[MAX][DOSES] = {0};
+    int count = 0;
+    int choice, i, sno, doseNo;
+    do
+    {
+        printf("\\n===== VACCINATION RECORD TRACKER =====\\n");
+        printf("1. Add Child\\n");
+        printf("2. Mark a Dose as Given\\n");
+        printf("3. View All Children\\n");
+        printf("4. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice)
+        {
+            case 1:
+                if (count >= MAX)
+                {
+                    printf("Child list is full!\\n");
+                    break;
+                }
+                printf("Enter child's name: ");
+                scanf(" %49[^\\n]", name[count]);
+                printf("Enter birth date (DD/MM/YYYY): ");
+                scanf("%14s", birthDate[count]);
+                for (i = 0; i < DOSES; i++)
+                    dose[count][i] = 0;
+                count++
+printf("Child added successfully!\\n");
+                break;
+            case 2:
+                if (count == 0)
+                {
+                    printf("No children found!\\n");
+                    break;
+                }
+                printf("Enter child's S.No.: ");
+                scanf("%d", &sno);
+                if (sno < 1 || sno > count)
+                {
+                    printf("Invalid S.No.!\\n");
+                    break;
+                }
+                printf("Enter dose number (1 to 5): ");
+                scanf("%d", &doseNo);
+                if (doseNo < 1 || doseNo > DOSES)
+                {
+                    printf("Invalid dose number!\\n");
+                    break;
+                }
+                dose[sno - 1][doseNo - 1] = 1;
+                printf("Dose %d marked as given for %s.\\n",
+                       doseNo, name[sno - 1]);
+                break;
+            case 3:
+                if (count == 0)
+                {
+                    printf("No children found!\\n");
+                    break;
+                }
+                printf("\\n===== CHILD VACCINATION DETAILS =====\\n");
+                printf("S.No  Name  Birth Date  Doses Given\\n");
+                for (i = 0; i < count; i++)
+                {
+                    int j, found = 0;
+                    printf("%d  %s  %s  ",
+                           i + 1, name[i], birthDate[i]);
+                    for (j = 0; j < DOSES; j++)
+                    {
+                        if (dose[i][j] == 1)
+                        {
+                            printf("%d ", j + 1);
+                            found = 1;
+                        }
+                    }
+                    if (found == 0)
+                        printf("None");
+                    printf("\\n");
+                }
+                break;
+            case 4:
+                printf("Exiting Vaccination Record Tracker...\\n");
+                break;
+            default:
+                printf("Invalid choice! Try again.\\n");
+        }
+    } while (choice != 4);
+    return 0;
+}
+
